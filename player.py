@@ -31,13 +31,13 @@ class Player(CircleShape):
     
     def shoot(self):
         if self.shoot_cd > 0:
-            self.shoot_cd = self.shoot_cd
-        else:
-            self.shoot_cd = PLAYER_SHOOT_COOLDOWN_SECONDS
-            shot = Shot(self.position.x, self.position.y)
-            shot.velocity = pygame.Vector2(0, 1)
-            shot.velocity = pygame.math.Vector2.rotate(shot.velocity, self.rotation) 
-            shot.velocity *= PLAYER_SHOT_SPEED
+            return
+        
+        self.shoot_cd = PLAYER_SHOOT_COOLDOWN_SECONDS
+        shot = Shot(self.position.x, self.position.y)
+        shot.velocity = pygame.Vector2(0, 1)
+        shot.velocity = pygame.math.Vector2.rotate(shot.velocity, self.rotation) 
+        shot.velocity *= PLAYER_SHOT_SPEED
 
     def update(self, dt: float) -> None:
         self.shoot_cd -= dt
